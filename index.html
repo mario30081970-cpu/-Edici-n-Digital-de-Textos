@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Examen: Edición Digital de Textos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fce4ec 0%, #fff3e0 50%, #e0f2f1 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Poppins', system-ui, sans-serif;
+            padding: 1rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-wrapper {
+            max-width: 880px;
+            width: 100%;
+            margin: 0 auto;
+            background: #fffffff0;
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.25);
+            padding: 1.8rem;
+            transition: all 0.2s;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 1.2rem;
+            border-bottom: 4px solid #ff8c42;
+            padding-bottom: 0.7rem;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #1e6f9f, #e67e22);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.2px;
+        }
+
+        .sub {
+            color: #e67e22;
+            font-size: 0.85rem;
+            margin-top: 0.2rem;
+            font-weight: 600;
+        }
+
+        .progress-area {
+            background: #e6e0f0;
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #1a4a6e;
+            font-weight: 700;
+        }
+
+        .question-counter {
+            font-weight: 800;
+            background: #ffcc88;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            color: #5a3a1a;
+        }
+
+        .score-badge {
+            background: #88ccaa;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #1a4a2e;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.3rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border-left: 8px solid #ff8c42;
+            border-right: 1px solid #f0e0d0;
+        }
+
+        .question-text {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #2c3e66;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.6rem 0.8rem;
+            border-radius: 1rem;
+            background: #fefaf5;
+            border: 2px solid #e0d0c0;
+            transition: all 0.15s;
+        }
+
+        .option:hover {
+            background: #fff4e6;
+            border-color: #ffaa66;
+            transform: scale(1.01);
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.2rem;
+            height: 1.2rem;
+            border: 2px solid #e67e22;
+            border-radius: 50%;
+            margin-top: 0.1rem;
+            cursor: pointer;
+            background: white;
+            flex-shrink: 0;
+        }
+
+        input[type="radio"]:checked {
+            background-color: #e67e22;
+            border-color: #e67e22;
+            box-shadow: inset 0 0 0 3px white;
+        }
+
+        .option label {
+            flex: 1;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            cursor: pointer;
+            color: #2c3e66;
+            font-weight: 600;
+        }
+
+        .feedback {
+            margin-top: 0.8rem;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            background: #fef7e8;
+            border-left: 5px solid;
+            line-height: 1.4;
+            color: #2c3e50;
+        }
+
+        .feedback.correct {
+            border-left-color: #44aa66;
+            background: #e0ffe8;
+        }
+
+        .feedback.incorrect {
+            border-left-color: #ff6666;
+            background: #ffe6e6;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            border: none;
+            background: #ddd0c0;
+            color: #4a3a2a;
+            font-weight: 800;
+            padding: 0.6rem 1.3rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: #3a86ff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2a6ad0;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: #e67e22;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #d46a10;
+        }
+
+        .btn-reset {
+            background: #cc6644;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #aa4422;
+        }
+
+        .btn-success {
+            background: #44aa66;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #338855;
+        }
+
+        .results-area {
+            margin-top: 1.5rem;
+            background: #fff2e0;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border: 2px solid #ffaa33;
+            display: none;
+        }
+
+        .results-area h3 {
+            color: #cc5500;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-summary {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: bold;
+            color: #1f4a2e;
+        }
+
+        .result-detail {
+            max-height: 280px;
+            overflow-y: auto;
+            font-size: 0.8rem;
+        }
+
+        .result-item {
+            padding: 0.4rem;
+            border-bottom: 1px solid #ffd9a0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 1.2rem;
+            color: #aa8855;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-wrapper {
+                padding: 1rem;
+            }
+            .question-text {
+                font-size: 0.98rem;
+            }
+            .option label {
+                font-size: 0.88rem;
+            }
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper">
+    <div class="header">
+        <h1>✍️ Edición Digital de Textos</h1>
+        <div class="sub">Formato, estilos, márgenes, tipografía y herramientas visuales</div>
+    </div>
+
+    <div class="progress-area">
+        <span class="question-counter" id="questionCounter">Pregunta 1 / 20</span>
+        <span class="score-badge" id="liveScore">✅ Aciertos: 0</span>
+    </div>
+
+    <div id="questionContainer"></div>
+
+    <div class="nav-buttons">
+        <button id="prevBtn" class="btn btn-secondary">◀ Anterior</button>
+        <button id="nextBtn" class="btn btn-primary">Siguiente ▶</button>
+        <button id="resetBtn" class="btn btn-reset">⟳ Reiniciar</button>
+        <button id="finalScoreBtn" class="btn btn-success">📊 Ver total</button>
+    </div>
+
+    <div id="resultsPanel" class="results-area"></div>
+    <footer>📌 Selecciona una opción → retroalimentación inmediata. Al finalizar, revisa tu puntuación.</footer>
+</div>
+
+<script>
+    // ==================== DATOS DEL CUESTIONARIO (20 preguntas) ====================
+    // Respuestas correctas según las justificaciones del material
+    const questionsData = [
+        { text: "Ante un bloque de texto plano que carece de guía visual para el ojo del lector, ¿cuál es el diagnóstico técnico prioritario según el material?",
+          options: ["Falta de interlineado doble para separar ideas.", "Ausencia de jerarquía visual y elementos de dinamismo.", "Necesidad de cambiar la fuente a una sin remates (Sans Serif).", "Exceso de palabras por párrafo que saturan el lienzo."],
+          correct: "b",
+          explanation: "Correcta (b): El 'Diagnóstico visual' identifica la falta de jerarquía que no guía el ojo del lector."
+        },
+        { text: "Para configurar un 'lienzo digital' que limite el área de lectura a una columna central estrecha, ¿qué ruta técnica es la correcta?",
+          options: ["Diseño > Bordes de página > Aplicar sangría de 5 cm.", "Disposición > Márgenes > Márgenes personalizados (5 cm izq/der).", "Vista > Configurar página > Reducir ancho de columna a 10 cm.", "Inicio > Párrafo > Aumentar sangría izquierda y derecha."],
+          correct: "b",
+          explanation: "Correcta (b): La secuencia es 'Disposición' → 'Márgenes personalizados' → ajustar ambos a 5 cm."
+        },
+        { text: "Se requiere aplicar un formato de 'Estandarte del Capitán' a un título. ¿Qué combinación de atributos técnicos define este estándar?",
+          options: ["Arial, 28pts, Negrita, Color Rojo.", "Times New Roman, 24pts, Cursiva, Color Naranja.", "Times New Roman, 28pts, Negrita, Color Rojo.", "Times New Roman, 28pts, Subrayado, Color Carmesí."],
+          correct: "c",
+          explanation: "Correcta (c): La regla establece Times New Roman, tamaño 28, negrita y color rojo."
+        },
+        { text: "Al configurar un borde para el título principal, ¿cuál es la especificación técnica exacta para obtener una 'precisión milimétrica'?",
+          options: ["Línea continua, color negro, ancho de 1 pto.", "Línea intermitente, color gris oscuro, ancho de ½ pto.", "Línea intermitente, color negro, ancho de ½ pto.", "Línea punteada, color negro, ancho de ¾ pto."],
+          correct: "c",
+          explanation: "Correcta (c): La fuente detalla 'línea intermitente', color 'Negro' y ancho de '½ pto'."
+        },
+        { text: "Desde una perspectiva pedagógica, ¿por qué se opta por la 'Negrita' (N) en la premisa principal de una historia?",
+          options: ["Para simular un cambio de tono o una voz narrativa distinta.", "Para aumentar el grosor del trazo y anclar la atención del lector.", "Para marcar una importancia directa sobre conceptos técnicos.", "Para delimitar el espacio físico del párrafo introductorio."],
+          correct: "b",
+          explanation: "Correcta (b): La negrita aumenta el grosor del trazo y ancla la atención del lector en la premisa."
+        },
+        { text: "Si un editor desea 'unificar un bloque temático' visualmente sin alterar el grosor de la fuente, ¿qué herramienta debe usar según la matriz de navegación?",
+          options: ["Negrita (Ctrl + N).", "Subrayado (Ctrl + S).", "Color de Fuente (Menú Desplegable).", "Sombreado (Bote de pintura)."],
+          correct: "c",
+          explanation: "Correcta (c): El 'Color de Fuente' unifica o categoriza temáticamente sin modificar grosor."
+        },
+        { text: "Un párrafo describe un giro dramático o un cambio de voz. Técnicamente, ¿cuál es el estilo de fuente recomendado?",
+          options: ["Versalitas para dar solemnidad.", "Cursiva para inclinar el texto y simular el cambio de tono.", "Negrita para resaltar la acción dramática.", "Subrayado para enfatizar la pérdida de un objeto."],
+          correct: "b",
+          explanation: "Correcta (b): La cursiva inclina el texto para simular cambio de voz o giro dramático."
+        },
+        { text: "En la edición del cuarto párrafo (caos en alta mar), se requiere aislar palabras individuales para aplicar formatos distintos. ¿Cuál es la técnica de selección más eficiente?",
+          options: ["Arrastrar el ratón desde la primera hasta la última letra.", "Hacer triple clic sobre la palabra para seleccionarla con su párrafo.", "Hacer doble clic sobre la palabra individual para aislarla.", "Usar Shift + Flechas de dirección para una selección carácter por carácter."],
+          correct: "c",
+          explanation: "Correcta (c): La técnica recomendada es 'doble clic sobre una sola palabra para aislarla'."
+        },
+        { text: "Para el cierre de la historia (retiro dorado), se solicita un 'cuadro de resalte' complejo. ¿Qué tres herramientas deben combinarse?",
+          options: ["Bordes externos, Sombreado amarillo y Fuente naranja.", "Bordes de página, Sombreado naranja y Fuente amarilla.", "Bordes de cuadro, Degradado amarillo y Fuente negra.", "Bordes internos, Sombreado amarillo y Negrita naranja."],
+          correct: "a",
+          explanation: "Correcta (a): La regla pide 'Borde cuadrado continuo, sombreado amarillo, letra naranja'."
+        },
+        { text: "Según la 'Matriz de herramientas', ¿qué comando de teclado debería usar un usuario para marcar 'importancia directa' rápidamente?",
+          options: ["Ctrl + K.", "Ctrl + I.", "Ctrl + S.", "Ctrl + B."],
+          correct: "c",
+          explanation: "Correcta (c): Ctrl+S corresponde a Subrayado, cuyo propósito es 'marca importancia directa'."
+        },
+        { text: "Durante el diagnóstico de un documento, observa que el texto no 'da vida a la leyenda'. ¿Qué elementos técnicos faltan según la conclusión de la misión?",
+          options: ["Solo corrección ortográfica y gramatical.", "Uso intencional de tipografía, color y espacio.", "Inserción de imágenes de alta resolución y gráficos.", "Ajuste de márgenes y cambio de idioma del corrector."],
+          correct: "b",
+          explanation: "Correcta (b): El uso intencional de tipografía, color y espacio da vida a la leyenda."
+        },
+        { text: "Usted necesita aplicar un borde a un párrafo, pero el icono de la interfaz muestra varias opciones. ¿Cuál es la ruta correcta para un borde que 'delimite y enmarque' todo el contorno?",
+          options: ["Menú de Bordes > Borde inferior.", "Menú de Bordes > Bordes externos.", "Menú de Bordes > Línea horizontal.", "Menú de Bordes > Bordes internos."],
+          correct: "b",
+          explanation: "Correcta (b): Se selecciona 'Bordes externos' para enmarcar el bloque."
+        },
+        { text: "Si el objetivo es 'anclar la atención' en el primer párrafo, pero el usuario aplica 'Cursiva' por error, ¿qué fallo de diagnóstico se ha cometido?",
+          options: ["Se ha priorizado la importancia directa sobre el peso visual.", "Se ha confundido la unificación temática con el anclaje de atención.", "Se ha aplicado un estilo que simula cambio de voz en lugar de aumentar el grosor del trazo.", "Se ha omitido el uso del color para categorizar la introducción."],
+          correct: "c",
+          explanation: "Correcta (c): Negrita ancla atención (grosor); Cursiva es para cambio de voz."
+        },
+        { text: "En el flujo de trabajo para configurar márgenes, ¿cuál es el paso previo indispensable antes de ajustar los valores numéricos a 5 cm?",
+          options: ["Seleccionar todo el texto con Ctrl + E.", "Ir a la pestaña de 'Disposición'.", "Cambiar la orientación de la página a horizontal.", "Abrir el menú de 'Bordes y Sombreado'."],
+          correct: "b",
+          explanation: "Correcta (b): El paso 1 es 'Ir a la pestaña de Disposición'."
+        },
+        { text: "Se desea aplicar un formato al término 'tiburón' dentro de un párrafo. Según el material, ¿qué formato específico le corresponde a esta palabra en la 'edición de precisión'?",
+          options: ["Negrita.", "Cursiva.", "Subrayado.", "Color Rojo."],
+          correct: "c",
+          explanation: "Correcta (c): En la imagen de edición de precisión, 'tiburón' tiene estilo Subrayado (S)."
+        },
+        { text: "¿Qué herramienta de la interfaz se representa con un 'Bote de pintura' y cuál es su función técnica?",
+          options: ["Color de Fuente; cambia el color de los caracteres.", "Sombreado; crea bloques visuales de resalte.", "Bordes; delimita el espacio del párrafo.", "Resaltador; marca texto como si fuera un marcador físico."],
+          correct: "b",
+          explanation: "Correcta (b): El bote de pintura es 'Sombreado', crea bloques visuales de resalte."
+        },
+        { text: "Al aplicar un borde intermitente al título, ¿en qué pestaña de la ventana 'Bordes y Sombreado' debe trabajar el usuario para asegurar que afecte solo al texto y no a toda la página?",
+          options: ["Bordes de página.", "Sombreado.", "Bordes.", "Diseño."],
+          correct: "c",
+          explanation: "Correcta (c): La secuencia indica hacer clic en la pestaña 'Bordes' de la ventana emergente."
+        },
+        { text: "Si se aplica la regla del tercer párrafo a un texto sobre un volcán, ¿qué combinación visual resultará?",
+          options: ["Texto naranja con bordes amarillos.", "Texto en negrita y color rojo.", "Texto inclinado (cursiva) de color verde.", "Texto subrayado en fuente Times New Roman."],
+          correct: "c",
+          explanation: "Correcta (c): La regla para el tercer párrafo es 'cursiva con color verde'."
+        },
+        { text: "¿Cuál es la diferencia funcional entre 'Subrayado' y 'Bordes' según la matriz técnica?",
+          options: ["El subrayado enmarca el espacio y el borde marca importancia.", "El subrayado marca importancia directa y el borde delimita/enmarca el espacio.", "El subrayado cambia el tono de voz y el borde aumenta el peso del trazo.", "No hay diferencia; ambos se usan para resaltar bloques de texto."],
+          correct: "b",
+          explanation: "Correcta (b): Subrayado para 'importancia directa'; bordes para 'delimitar y enmarcar espacio'."
+        },
+        { text: "Un documento editado siguiendo toda la guía resulta en una 'experiencia de lectura dinámica'. ¿Qué cambio fundamental ocurrió desde el inicio?",
+          options: ["Se eliminó la mitad del texto para hacerlo más corto.", "Se transformó un bloque de texto plano mediante reglas de formato específicas.", "Se cambiaron todos los verbos a tiempo presente.", "Se añadieron ilustraciones automáticas mediante inteligencia artificial."],
+          correct: "b",
+          explanation: "Correcta (b): El objetivo era transformar texto plano aplicando reglas de formato específicas."
+        }
+    ];
+
+    let userAnswers = new Array(20).fill(null);
+    let currentIndex = 0;
+
+    const questionContainer = document.getElementById('questionContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const finalScoreBtn = document.getElementById('finalScoreBtn');
+    const questionCounterSpan = document.getElementById('questionCounter');
+    const liveScoreSpan = document.getElementById('liveScore');
+    const resultsPanel = document.getElementById('resultsPanel');
+
+    function updateLiveScore() {
+        let correctCount = 0;
+        for (let i = 0; i < userAnswers.length; i++) {
+            if (userAnswers[i] && userAnswers[i] === questionsData[i].correct) correctCount++;
+        }
+        liveScoreSpan.textContent = `✅ Aciertos: ${correctCount} / 20`;
+        return correctCount;
+    }
+
+    function saveAnswer(selectedLetter) {
+        userAnswers[currentIndex] = selectedLetter;
+        updateLiveScore();
+        renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+        const q = questionsData[currentIndex];
+        const selected = userAnswers[currentIndex];
+        const letters = ['a', 'b', 'c', 'd'];
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+            const letter = letters[idx];
+            const isChecked = (selected === letter);
+            optionsHtml += `
+                <div class="option" data-letter="${letter}">
+                    <input type="radio" name="question" value="${letter}" id="opt_${letter}" ${isChecked ? 'checked' : ''}>
+                    <label for="opt_${letter}"><strong>${letter.toUpperCase()})</strong> ${opt}</label>
+                </div>
+            `;
+        });
+
+        let feedbackHtml = '';
+        if (selected) {
+            const isCorrect = (selected === q.correct);
+            const correctLetter = q.correct;
+            const correctText = q.options[letters.indexOf(correctLetter)];
+            const explanation = q.explanation;
+            if (isCorrect) {
+                feedbackHtml = `<div class="feedback correct">✅ <strong>¡Correcto!</strong> ${explanation}</div>`;
+            } else {
+                feedbackHtml = `<div class="feedback incorrect">❌ <strong>Incorrecto.</strong> La respuesta correcta es ${correctLetter.toUpperCase()}) ${correctText}.<br>${explanation}</div>`;
+            }
+        } else {
+            feedbackHtml = `<div class="feedback" style="border-left-color:#ffcc88; background:#fff5e6;">⚡ Selecciona una opción para ver la retroalimentación.</div>`;
+        }
+
+        const html = `
+            <div class="question-card">
+                <div class="question-text">${q.text}</div>
+                <div class="options" id="optionsContainer">
+                    ${optionsHtml}
+                </div>
+                ${feedbackHtml}
+            </div>
+        `;
+        questionContainer.innerHTML = html;
+
+        // Event listeners
+        const optionDivs = document.querySelectorAll('.option');
+        optionDivs.forEach(div => {
+            const radio = div.querySelector('input[type="radio"]');
+            const letter = div.getAttribute('data-letter');
+            if (radio) {
+                radio.addEventListener('change', () => {
+                    if (radio.checked) saveAnswer(letter);
+                });
+            }
+            div.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT') {
+                    const radioInside = div.querySelector('input');
+                    if (radioInside && !radioInside.checked) {
+                        radioInside.checked = true;
+                        saveAnswer(letter);
+                    }
+                }
+            });
+        });
+
+        questionCounterSpan.textContent = `Pregunta ${currentIndex+1} / 20`;
+    }
+
+    function showFinalResults() {
+        let correctCount = 0;
+        let detailsHtml = '';
+        for (let i = 0; i < questionsData.length; i++) {
+            const q = questionsData[i];
+            const userAns = userAnswers[i];
+            const isCorrect = (userAns === q.correct);
+            if (isCorrect) correctCount++;
+            const statusIcon = isCorrect ? '✅' : '❌';
+            const userShow = userAns ? userAns.toUpperCase() : '—';
+            const correctShow = q.correct.toUpperCase();
+            detailsHtml += `
+                <div class="result-item">
+                    <span style="min-width: 30px;">${statusIcon}</span>
+                    <span><strong>Pregunta ${i+1}</strong> (Tu respuesta: ${userShow} / Correcta: ${correctShow})</span>
+                </div>
+            `;
+        }
+        const percent = Math.round((correctCount / 20) * 100);
+        resultsPanel.innerHTML = `
+            <h3>📊 Resultado final</h3>
+            <div class="result-summary">🎯 Aciertos: ${correctCount} de 20 (${percent}%)</div>
+            <div class="result-detail">${detailsHtml}</div>
+            <button id="closeResultsBtn" class="btn btn-secondary" style="margin-top: 10px; width:100%;">✖ Cerrar resumen</button>
+        `;
+        resultsPanel.style.display = 'block';
+        document.getElementById('closeResultsBtn')?.addEventListener('click', () => {
+            resultsPanel.style.display = 'none';
+        });
+        alert(`📊 Cuestionario completado.\nAciertos: ${correctCount} de 20 (${percent}%)\nRevisa el resumen detallado en pantalla.`);
+    }
+
+    function nextQuestion() {
+        if (currentIndex < 19) {
+            currentIndex++;
+            renderCurrentQuestion();
+        } else {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if (confirm(`Aún tienes ${unanswered} pregunta(s) sin responder. ¿Deseas finalizar de todas formas? Las no respondidas se contarán como incorrectas.`)) {
+                    showFinalResults();
+                }
+            } else {
+                showFinalResults();
+            }
+        }
+    }
+
+    function prevQuestion() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        } else {
+            alert("Ya estás en la primera pregunta.");
+        }
+    }
+
+    function resetQuiz() {
+        if (confirm("¿Reiniciar todo el cuestionario? Se perderán todas las respuestas.")) {
+            userAnswers = new Array(20).fill(null);
+            currentIndex = 0;
+            resultsPanel.style.display = 'none';
+            updateLiveScore();
+            renderCurrentQuestion();
+        }
+    }
+
+    prevBtn.addEventListener('click', prevQuestion);
+    nextBtn.addEventListener('click', nextQuestion);
+    resetBtn.addEventListener('click', resetQuiz);
+    finalScoreBtn.addEventListener('click', showFinalResults);
+
+    renderCurrentQuestion();
+    updateLiveScore();
+</script>
+</body>
+</html>
